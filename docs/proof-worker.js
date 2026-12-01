@@ -14,7 +14,7 @@ function parse(raw) {
     if (s[i] === "¬") { i++; result = node("¬", expression(5)); }
     else if (s[i] === "(") {
       i++;
-      result = expression(0);
+      result = expression(1);
       skip();
       if (s[i++] !== ")") throw Error("Expected a closing parenthesis.");
     } else {
@@ -217,3 +217,4 @@ self.onmessage = ({data}) => {
     self.postMessage(output);
   } catch (error) { self.postMessage({status: error.message}); }
 };
+
