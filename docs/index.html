@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proof Finder</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./symbols.js" defer></script><script src="./pages.js" defer></script>
+</head>
+<body>
+<header>Discrete Mathematics <span>/</span> Propositional Logic</header>
+<main>
+  <h1>Proof Finder</h1>
+  <p>Find a derivation from your premises or check your own proof.</p>
+  <div class="layout">
+    <section>
+      <h2>Argument</h2>
+      <div class="symbols" aria-label="Insert a logic symbol">
+        <button type="button" data-symbol="¬" aria-label="Not">¬</button>
+        <button type="button" data-symbol="∧" aria-label="And">∧</button>
+        <button type="button" data-symbol="∨" aria-label="Or">∨</button>
+        <button type="button" data-symbol="→" aria-label="Implies">→</button>
+        <button type="button" data-symbol="↔" aria-label="If and only if">↔</button>
+        <button type="button" data-symbol="(" aria-label="Open parenthesis">(</button>
+        <button type="button" data-symbol=")" aria-label="Close parenthesis">)</button>
+      </div>
+      <form method="post">
+        <label for="premises">Premises <span>One per line</span></label>
+        <textarea id="premises" name="premises" rows="4" required spellcheck="false">¬(P ∨ Q)
+¬P → R</textarea>
+        <label for="goal">Conclusion</label>
+        <input id="goal" name="goal" required spellcheck="false" maxlength="240" value="R">
+        <button class="primary" name="mode" value="find">Find shortest proof</button>
+        <details id="manual">
+          <summary>Check my proof</summary>
+          <label for="steps">Derived lines</label>
+          <p>Enter one step per line as <code>formula ; cited lines</code>. For example, <code>R ; 2,4</code>.</p>
+          <textarea id="steps" name="steps" rows="4" spellcheck="false"></textarea>
+          <button class="secondary" name="mode" value="check">Check steps</button>
+        </details>
+      </form>
+    </section>
+    <section aria-label="Derivation">
+      <h2>Derivation</h2>
+      <div id="results" aria-live="polite"><p>Enter an argument and select Find shortest proof.</p></div><noscript><p>Enable JavaScript to run the proof engine.</p></noscript>
+      <details>
+        <summary>Rules and search limits</summary>
+        <p><strong>Inference</strong> Modus Ponens, Modus Tollens, Hypothetical Syllogism, Disjunctive Syllogism, Constructive Dilemma, Destructive Dilemma, Simplification, Conjunction, Addition.</p>
+        <p><strong>Replacement</strong> De Morgan, Commutation, Association, Distribution, Double Negation, Transposition, Material Implication, Material Equivalence, Exportation, Tautology.</p>
+        <p>Search allows up to six derived lines, 45,000 states, and about two seconds. Formula size is capped at 13 expression nodes or the largest input formula, whichever is larger. Addition uses subformulas from the inputs as candidate disjuncts. Truth tables run for up to 12 variables.</p>
+        <p>Keyboard shortcuts: <code>! &amp; | -&gt; &lt;-&gt;</code>. Precedence from highest to lowest: ¬, ∧, ∨, →, ↔. Use parentheses to make grouping explicit.</p>
+      </details>
+    </section>
+  </div>
+</main>
+</body>
+</html>
+
