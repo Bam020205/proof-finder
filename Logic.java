@@ -203,9 +203,10 @@ final class Logic {
         queue.add(new State(start, null, null, 0));
         seen.add(start);
         long deadline = System.nanoTime() + 2_000_000_000L;
+        int cutoffDepth = 6;
         while (!queue.isEmpty() && System.nanoTime() < deadline) {
             State state = queue.removeFirst();
-            if (state.depth >= 6) break;
+            if (state.depth >= cutoffDepth) break;
             Map<Expr, Move> moves = new LinkedHashMap<>();
             Consumer<Move> emit = move -> {
                 if (move.result.size() <= sizeLimit && !state.known.contains(move.result))
@@ -231,7 +232,10 @@ final class Logic {
                 return new Result(proof, "Shortest proof within the configured search space.");
             }
             for (Move move : moves.values()) {
-                if (seen.size() >= 45_000) return new Result(null, "No proof found within the search limits.");
+                if (seen.size() >= 45_000) {
+                    cutoffDepth = state.depth + 1;
+                    break;
+                }
                 Set<Expr> next = new LinkedHashSet<>(state.known);
                 next.add(move.result);
                 if (seen.add(next)) queue.addLast(new State(next, state, move, state.depth + 1));
@@ -240,4 +244,5 @@ final class Logic {
         return new Result(null, "No proof found within the search limits.");
     }
 }
+
 
