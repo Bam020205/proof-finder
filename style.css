@@ -27,5 +27,6 @@ table { width: 100%; border-collapse: collapse; font-size: .95rem; }
 th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e3eaf2; }
 td:nth-child(2) { font-family: Consolas, monospace; }
 .goal { background: #edf3ff; }
+.bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+.bar p { margin: 0; }
 @media (max-width: 720px) { .layout { grid-template-columns: 1fr; } section { padding: 16px; } }
-
