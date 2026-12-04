@@ -4,14 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Proof Finder</title>
-  <link rel="stylesheet" href="/style.css">
-  <script src="/symbols.js" defer></script>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./symbols.js" defer></script><script src="./pages.js" defer></script>
 </head>
 <body>
 <header>Discrete Mathematics <span>/</span> Propositional Logic</header>
 <main>
   <h1>Proof Finder</h1>
   <p>Find a derivation from your premises or check your own proof.</p>
+  <div class="bar">
+    <div id="problems" class="symbols" aria-label="Choose a problem"></div>
+    <p id="score-box"><strong>Score: <span id="score">0</span> / 20</strong></p>
+  </div>
   <div class="layout">
     <section>
       <h2>Argument</h2>
@@ -26,22 +30,23 @@
       </div>
       <form method="post">
         <label for="premises">Premises <span>One per line</span></label>
-        <textarea id="premises" name="premises" rows="4" required spellcheck="false">@@PREMISES@@</textarea>
+        <textarea id="premises" name="premises" rows="4" required spellcheck="false">¬(P ∨ Q)
+¬P → R</textarea>
         <label for="goal">Conclusion</label>
-        <input id="goal" name="goal" required spellcheck="false" maxlength="240" value="@@GOAL@@">
+        <input id="goal" name="goal" required spellcheck="false" maxlength="240" value="R">
         <button class="primary" name="mode" value="find">Find shortest proof</button>
         <details id="manual">
           <summary>Check my proof</summary>
           <label for="steps">Derived lines</label>
           <p>Enter one step per line as <code>formula ; cited lines</code>. For example, <code>R ; 2,4</code>.</p>
-          <textarea id="steps" name="steps" rows="4" spellcheck="false">@@STEPS@@</textarea>
+          <textarea id="steps" name="steps" rows="4" spellcheck="false"></textarea>
           <button class="secondary" name="mode" value="check">Check steps</button>
         </details>
       </form>
     </section>
     <section aria-label="Derivation">
       <h2>Derivation</h2>
-      @@RESULT@@
+      <div id="results" aria-live="polite"><p>Enter an argument and select Find shortest proof.</p></div><noscript><p>Enable JavaScript to run the proof engine.</p></noscript>
       <details>
         <summary>Rules and search limits</summary>
         <p><strong>Inference</strong> Modus Ponens, Modus Tollens, Hypothetical Syllogism, Disjunctive Syllogism, Constructive Dilemma, Destructive Dilemma, Simplification, Conjunction, Addition.</p>
