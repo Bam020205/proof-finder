@@ -200,7 +200,9 @@ self.onmessage = ({data}) => {
     const premises = rows.map((line, i) => labeledParse(line, "Premise " + (i + 1)));
     const goal = labeledParse(data.goal, "Conclusion");
     const result = data.mode === "check" ? checkProof(premises, goal, data.steps) : find(premises, goal);
-    const output = {status: result.status};
+    const throughGoal = result.proof?.findIndex(move => move.result.key === goal.key) ?? -1;
+    const output = {status: result.status, goalLength: premises.some(expr => expr.key === goal.key)
+      ? 0 : throughGoal < 0 ? null : throughGoal + 1};
     if (result.proof) {
       const numbers = new Map();
       const row = (expr, note) => ({formula: expr.key, note, goal: expr.key === goal.key});
@@ -217,4 +219,5 @@ self.onmessage = ({data}) => {
     self.postMessage(output);
   } catch (error) { self.postMessage({status: error.message}); }
 };
+
 

@@ -1,4 +1,4 @@
-const fields = document.querySelectorAll("#premises, #goal, #steps");
+const fields = document.querySelectorAll("#premises:not([readonly]), #goal:not([readonly]), #steps");
 let active = fields[0];
 
 for (const field of fields) {
@@ -16,5 +16,6 @@ for (const button of document.querySelectorAll("[data-symbol]")) {
   });
 }
 
-if (document.querySelector("#steps").value.trim()) document.querySelector("#manual").open = true;
+if (document.querySelector("#manual") && document.querySelector("#steps").value.trim()) document.querySelector("#manual").open = true;
+
 

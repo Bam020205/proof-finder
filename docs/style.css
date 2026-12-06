@@ -29,3 +29,10 @@ td:nth-child(2) { font-family: Consolas, monospace; }
 .goal { background: #edf3ff; }
 @media (max-width: 720px) { .layout { grid-template-columns: 1fr; } section { padding: 16px; } }
 
+
+.site-nav { display: flex; gap: 8px; margin-bottom: 20px; }
+.site-nav a { color: #173a7b; padding: 7px 12px; border-radius: 6px; }
+.site-nav a[aria-current="page"], #problems button[aria-pressed="true"] {
+  background: #2557bb;
+  color: white;
+}
