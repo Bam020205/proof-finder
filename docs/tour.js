@@ -1,6 +1,5 @@
 const tour = document.querySelector("#site-tour");
 const message = document.querySelector("#tour-message");
-const launch = document.querySelector("#start-tour");
 const close = document.querySelector("#close-tour");
 const proof = document.querySelector('.site-nav a[href="./index.html"]');
 const quiz = document.querySelector('.site-nav a[href="./quiz.html"]');
@@ -42,9 +41,7 @@ function showStep(animate) {
 
 function stopTour() {
   clearTimeout(timer);
-  const restoreFocus = document.activeElement === close;
   tour.hidden = true;
-  if (restoreFocus) launch.focus();
 }
 
 function startTour() {
@@ -54,18 +51,10 @@ function startTour() {
   showStep(false);
 }
 
-launch.addEventListener("click", startTour);
 close.addEventListener("click", stopTour);
 window.addEventListener("scroll", () => position(), {passive: true});
 window.addEventListener("resize", () => position());
 document.addEventListener("keydown", event => {
   if (event.key === "Escape" && !tour.hidden) stopTour();
 });
-try {
-  if (!sessionStorage.getItem("proof-finder-tour")) {
-    sessionStorage.setItem("proof-finder-tour", "seen");
-    startTour();
-  }
-} catch {
-  startTour();
-}
+startTour();
