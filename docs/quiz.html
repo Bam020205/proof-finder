@@ -10,8 +10,8 @@
 <body>
 <header>Discrete Mathematics <span>/</span> Propositional Logic</header>
 <main>
-  <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>★ DISCRETE MATHEMATICS ★</span><span>◆ PROPOSITIONAL LOGIC ◆</span><span>★ PROOF FINDER ★</span></div></div>
-  <nav class="site-nav" aria-label="Main navigation"><a href="./index.html">Proof Finder</a><a href="./quiz.html" aria-current="page">Quiz</a></nav>
+  <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>★ DISCRETE MATHEMATICS ★</span><span>◆ PROPOSITIONAL LOGIC ◆</span><span>★ PROOF FINDER ★</span><span class="credits">Abram Seneca, Kylle Cabasal, Karl Pagarigan, Elvis Dasco</span></div></div>
+  <nav class="site-nav" aria-label="Main navigation"><a href="./index.html">Proof Finder</a><a href="./quiz.html" aria-current="page">Quiz</a><button type="button" id="start-tour">Take the tour</button></nav>
   <div class="masthead"><h1>Quiz</h1><div class="palette" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
   <p>Solve four problems worth 5 points each.</p>
   <div id="problems" class="symbols" aria-label="Choose a problem"></div><p id="score" aria-live="polite"></p><hr class="groove"><div class="layout">
@@ -53,6 +53,16 @@
     </section>
   </div>
   <hr class="groove"><aside class="construction"><div><span class="hot" aria-hidden="true">HOT!</span><a href="./index.html">Open Proof Finder</a></div></aside></main>
+<p class="sr-only">Project team: Abram Seneca, Kylle Cabasal, Karl Pagarigan, Elvis Dasco.</p>
+<div id="site-tour" class="site-tour" hidden>
+  <img src="./tour-hand.png" alt="" width="56" height="56">
+  <div class="tour-window">
+    <strong>Proof Finder Guide</strong>
+    <button type="button" id="close-tour" aria-label="Close tour">×</button>
+    <p id="tour-message" role="status"></p>
+  </div>
+</div>
+<script src="./tour.js" defer></script>
 </body>
 </html>
 

@@ -102,3 +102,20 @@ tbody tr.goal { background: #ff0; font-weight: bold; }
   h1, .marquee-track, .hot { animation: none; }
   .marquee-track { width: auto; white-space: normal; }
 }
+
+.marquee-track .credits { color: #ff91ef; }
+.site-nav { align-items: stretch; flex-wrap: wrap; gap: 8px; padding: 8px; background: var(--navy); }
+.site-nav a { flex: 1 1 112px; padding: 8px 12px; text-align: center; background: var(--silver); border: 2px solid; border-color: var(--outset); box-shadow: var(--raised); }
+.site-nav a[aria-current] { background: #ff0; border-color: var(--inset); box-shadow: var(--sunken); }
+.site-nav :focus-visible { outline-color: white; }
+.site-nav button { color: black; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.site-tour { position: fixed; z-index: 10; display: flex; align-items: flex-start; width: min(280px, calc(100vw - 16px)); pointer-events: none; }
+.site-tour[hidden] { display: none; }
+.site-tour img { flex: 0 0 56px; image-rendering: pixelated; }
+.site-tour.tour-moving { transition: left 850ms cubic-bezier(.12,.72,.19,1), top 850ms cubic-bezier(.12,.72,.19,1); }
+.tour-window { flex: 1; min-width: 0; margin-top: 20px; background: #ffffcc; border: 2px solid; border-color: var(--outset); box-shadow: var(--raised); position: relative; }
+.tour-window strong { display: block; padding: 4px 30px 4px 6px; background: var(--title); color: white; font-size: 13px; }
+.tour-window p { margin: 0; padding: 8px; }
+.tour-window button { position: absolute; top: 2px; right: 2px; padding: 0 4px; line-height: 18px; pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) { .site-tour.tour-moving { transition: none; } }
