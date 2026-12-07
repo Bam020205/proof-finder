@@ -10,12 +10,14 @@
 <body>
 <header>Discrete Mathematics <span>/</span> Propositional Logic</header>
 <main>
+  <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>★ DISCRETE MATHEMATICS ★</span><span>◆ PROPOSITIONAL LOGIC ◆</span><span>★ PROOF FINDER ★</span></div></div>
   <nav class="site-nav" aria-label="Main navigation"><a href="./index.html" aria-current="page">Proof Finder</a><a href="./quiz.html">Quiz</a></nav>
-  <h1>Proof Finder</h1>
+  <div class="masthead"><h1>Proof Finder</h1><div class="palette" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
   <p>Find a derivation from your premises or check your own proof.</p>
+  <hr class="groove">
   <div class="layout">
     <section>
-      <h2>Argument</h2>
+      <h2>Argument</h2><div class="window-content">
       <div class="symbols" aria-label="Insert a logic symbol">
         <button type="button" data-symbol="¬" aria-label="Not">¬</button>
         <button type="button" data-symbol="∧" aria-label="And">∧</button>
@@ -40,9 +42,10 @@
           <button class="secondary" name="mode" value="check">Check steps</button>
         </details>
       </form>
+      </div>
     </section>
     <section aria-label="Derivation">
-      <h2>Derivation</h2>
+      <h2>Derivation</h2><div class="window-content">
       <div id="results" aria-live="polite"><p>Enter an argument and select Find shortest proof.</p></div><noscript><p>Enable JavaScript to run the proof engine.</p></noscript>
       <details>
         <summary>Rules and search limits</summary>
@@ -51,9 +54,10 @@
         <p>Search allows up to six derived lines, 45,000 states, and about two seconds. Formula size is capped at 13 expression nodes or the largest input formula, whichever is larger. Addition uses subformulas from the inputs as candidate disjuncts. Truth tables run for up to 12 variables.</p>
         <p>Keyboard shortcuts: <code>! &amp; | -&gt; &lt;-&gt;</code>. Precedence from highest to lowest: ¬, ∧, ∨, →, ↔. Use parentheses to make grouping explicit.</p>
       </details>
+      </div>
     </section>
   </div>
-</main>
+  <hr class="groove"><aside class="construction"><div><span class="hot" aria-hidden="true">HOT!</span><a href="./quiz.html">Take the quiz</a></div></aside></main>
 </body>
 </html>
 

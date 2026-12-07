@@ -10,12 +10,13 @@
 <body>
 <header>Discrete Mathematics <span>/</span> Propositional Logic</header>
 <main>
+  <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>★ DISCRETE MATHEMATICS ★</span><span>◆ PROPOSITIONAL LOGIC ◆</span><span>★ PROOF FINDER ★</span></div></div>
   <nav class="site-nav" aria-label="Main navigation"><a href="./index.html">Proof Finder</a><a href="./quiz.html" aria-current="page">Quiz</a></nav>
-  <h1>Quiz</h1>
+  <div class="masthead"><h1>Quiz</h1><div class="palette" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
   <p>Solve four problems worth 5 points each.</p>
-  <div id="problems" class="symbols" aria-label="Choose a problem"></div><p id="score" aria-live="polite"></p><div class="layout">
+  <div id="problems" class="symbols" aria-label="Choose a problem"></div><p id="score" aria-live="polite"></p><hr class="groove"><div class="layout">
     <section>
-      <h2 id="problem-title">Problem 1</h2>
+      <h2 id="problem-title">Problem 1</h2><div class="window-content">
       <div class="symbols" aria-label="Insert a logic symbol">
         <button type="button" data-symbol="¬" aria-label="Not">¬</button>
         <button type="button" data-symbol="∧" aria-label="And">∧</button>
@@ -36,9 +37,10 @@
           <textarea id="steps" name="steps" rows="4" spellcheck="false" required></textarea>
           <button class="primary" name="mode" value="check">Submit proof</button>
       </form>
+      </div>
     </section>
     <section aria-label="Derivation">
-      <h2>Derivation</h2>
+      <h2>Derivation</h2><div class="window-content">
       <div id="results" aria-live="polite"><p>Enter a proof for this problem.</p></div><noscript><p>Enable JavaScript to run the proof engine.</p></noscript>
       <details>
         <summary>Rules and scoring</summary>
@@ -47,9 +49,10 @@
         <p>5 points for a shortest proof, 4 for a longer valid proof, and 0 if your proof does not reach the conclusion. Score uses the lines through the first appearance of the conclusion.</p>
         <p>Keyboard shortcuts: <code>! &amp; | -&gt; &lt;-&gt;</code>. Precedence from highest to lowest: ¬, ∧, ∨, →, ↔. Use parentheses to make grouping explicit.</p>
       </details>
+      </div>
     </section>
   </div>
-</main>
+  <hr class="groove"><aside class="construction"><div><span class="hot" aria-hidden="true">HOT!</span><a href="./index.html">Open Proof Finder</a></div></aside></main>
 </body>
 </html>
 
