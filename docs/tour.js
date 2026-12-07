@@ -57,4 +57,15 @@ window.addEventListener("resize", () => position());
 document.addEventListener("keydown", event => {
   if (event.key === "Escape" && !tour.hidden) stopTour();
 });
-startTour();
+function shouldStartTour() {
+  try {
+    const key = "proof-finder-intro-seen";
+    if (sessionStorage.getItem(key)) return false;
+    sessionStorage.setItem(key, "yes");
+  } catch {
+    return true;
+  }
+  return true;
+}
+
+if (shouldStartTour()) startTour();
