@@ -3,6 +3,7 @@ const message = document.querySelector("#tour-message");
 const close = document.querySelector("#close-tour");
 const proof = document.querySelector('.site-nav a[href="./index.html"]');
 const quiz = document.querySelector('.site-nav a[href="./quiz.html"]');
+const mobile = matchMedia("(max-width: 639px)");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const steps = [
   {text: "Welcome to Windows 98 Proof Finder!"},
@@ -19,6 +20,17 @@ function position(animate = false) {
   const bounds = steps[index].target?.getBoundingClientRect();
   const width = document.documentElement.clientWidth;
   const height = window.innerHeight;
+  const mobileTarget = mobile.matches && bounds;
+  tour.classList.toggle("tour-anchored", Boolean(mobileTarget));
+  if (mobileTarget) {
+    const left = (width - tour.offsetWidth) / 2;
+    const tip = bounds.left + bounds.width / 2;
+    tour.style.setProperty("--hand-left", (tip - left - 23) + "px");
+    tour.style.left = left + "px";
+    tour.style.top = Math.max(8, Math.min(bounds.bottom - 5, height - tour.offsetHeight - 8)) + "px";
+    tour.classList.toggle("tour-moving", animate && !reduced.matches);
+    return;
+  }
   const x = bounds ? bounds.left + bounds.width / 2 - 21 : (width - tour.offsetWidth) / 2;
   const y = bounds ? bounds.bottom - 4 : (height - tour.offsetHeight) / 2;
   tour.classList.toggle("tour-moving", animate && !reduced.matches);
@@ -27,7 +39,14 @@ function position(animate = false) {
 }
 
 function showStep(animate) {
-  message.textContent = steps[index].text;
+  const {target, text} = steps[index];
+  if (mobile.matches && target) {
+    const bounds = target.getBoundingClientRect();
+    if (bounds.top < 0 || bounds.bottom + 108 > window.innerHeight) {
+      target.scrollIntoView({block: "center", behavior: "instant"});
+    }
+  }
+  message.textContent = text;
   position(animate);
   if (index < steps.length - 1) {
     timer = setTimeout(() => {

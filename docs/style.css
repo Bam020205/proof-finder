@@ -119,3 +119,8 @@ tbody tr.goal { background: #ff0; font-weight: bold; }
 .tour-window p { margin: 0; padding: 8px; }
 .tour-window button { position: absolute; top: 2px; right: 2px; padding: 0 4px; line-height: 18px; pointer-events: auto; }
 @media (prefers-reduced-motion: reduce) { .site-tour.tour-moving { transition: none; } }
+
+@media (max-width: 639px) {
+  .site-tour.tour-anchored img { position: absolute; top: 0; left: var(--hand-left); }
+  .site-tour.tour-anchored .tour-window { margin-top: 46px; }
+}
